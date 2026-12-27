@@ -468,9 +468,6 @@ ol { list-style: none; margin: 0; padding: 0; }
 #wood-02:checked ~ .story__viewer .story__slide:nth-child(2) { opacity: 1; visibility: visible; pointer-events: auto; z-index: 1; transition: opacity var(--dur-slow) var(--ease-out), visibility 0s linear 0s; }
 #wood-02:checked ~ .story__viewer .story__navset:nth-child(2) { display: flex; }
 #wood-02:checked ~ .story__info .story__thumb:nth-child(2) { opacity: 1; border-color: var(--color-rust); }
-#wood-03:checked ~ .story__viewer .story__slide:nth-child(3) { opacity: 1; visibility: visible; pointer-events: auto; z-index: 1; transition: opacity var(--dur-slow) var(--ease-out), visibility 0s linear 0s; }
-#wood-03:checked ~ .story__viewer .story__navset:nth-child(3) { display: flex; }
-#wood-03:checked ~ .story__info .story__thumb:nth-child(3) { opacity: 1; border-color: var(--color-rust); }
 #metal-01:checked ~ .story__viewer .story__slide:nth-child(1) { opacity: 1; visibility: visible; pointer-events: auto; z-index: 1; transition: opacity var(--dur-slow) var(--ease-out), visibility 0s linear 0s; }
 #metal-01:checked ~ .story__viewer .story__navset:nth-child(1) { display: flex; }
 #metal-01:checked ~ .story__info .story__thumb:nth-child(1) { opacity: 1; border-color: var(--color-rust); }
@@ -571,6 +568,10 @@ ol { list-style: none; margin: 0; padding: 0; }
 @media (max-width: 720px) {
   .colophon__facts { gap: var(--space-4); }
 }
+
+
+/* Vibe Redesign v6 — «Тёплое дерево и графит» contains only the two matching warm wood frames. */
+.story--wood { --thumb-cols: 2; }
 </style>
 </head>
 <body>
@@ -679,28 +680,24 @@ ol { list-style: none; margin: 0; padding: 0; }
             </div>
           </article>
           <article class="story story--wood story--reverse" data-story="wood" aria-labelledby="story-wood-title">
-            <input class="story__radio" type="radio" name="story-wood" id="wood-01" aria-label="Фото 1 из 3: Основной вид" checked>
-            <input class="story__radio" type="radio" name="story-wood" id="wood-02" aria-label="Фото 2 из 3: Тёплое дерево">
-            <input class="story__radio" type="radio" name="story-wood" id="wood-03" aria-label="Фото 3 из 3: Другой ракурс">
+            <input class="story__radio" type="radio" name="story-wood" id="wood-01" aria-label="Фото 1 из 2: Основной вид" checked>
+            <input class="story__radio" type="radio" name="story-wood" id="wood-02" aria-label="Фото 2 из 2: Другой ракурс">
             <div class="story__viewer">
               <div class="story__stage">
-                <figure class="story__slide" data-photo="photo-07"><img src="assets/photo-07.png" width="1024" height="768" alt="Серый хозблок из вертикальных панелей на траве"><figcaption class="story__caption">Основной вид</figcaption></figure>
-                <figure class="story__slide" data-photo="photo-08"><img src="assets/photo-08.png" width="1024" height="768" alt="Хозблок с древесными панелями и тёмно-синим металлическим обрамлением"><figcaption class="story__caption">Тёплое дерево</figcaption></figure>
+                <figure class="story__slide" data-photo="photo-08"><img src="assets/photo-08.png" width="1024" height="768" alt="Хозблок с древесными панелями и тёмно-синим металлическим обрамлением"><figcaption class="story__caption">Основной вид</figcaption></figure>
                 <figure class="story__slide" data-photo="photo-09"><img src="assets/photo-09.png" width="1024" height="768" alt="Древесный фасад в тёмно-синей раме с другого ракурса"><figcaption class="story__caption">Другой ракурс</figcaption></figure>
               </div>
               <div class="story__nav" aria-label="Навигация по фотографиям истории">
-                <div class="story__navset"><label class="story__arrow" for="wood-03" title="Предыдущее фото"><span aria-hidden="true">←</span><span class="sr-only">Предыдущее фото</span></label><span class="story__counter" aria-hidden="true">01 <span>/</span> 03</span><label class="story__arrow" for="wood-02" title="Следующее фото"><span aria-hidden="true">→</span><span class="sr-only">Следующее фото</span></label></div>
-                <div class="story__navset"><label class="story__arrow" for="wood-01" title="Предыдущее фото"><span aria-hidden="true">←</span><span class="sr-only">Предыдущее фото</span></label><span class="story__counter" aria-hidden="true">02 <span>/</span> 03</span><label class="story__arrow" for="wood-03" title="Следующее фото"><span aria-hidden="true">→</span><span class="sr-only">Следующее фото</span></label></div>
-                <div class="story__navset"><label class="story__arrow" for="wood-02" title="Предыдущее фото"><span aria-hidden="true">←</span><span class="sr-only">Предыдущее фото</span></label><span class="story__counter" aria-hidden="true">03 <span>/</span> 03</span><label class="story__arrow" for="wood-01" title="Следующее фото"><span aria-hidden="true">→</span><span class="sr-only">Следующее фото</span></label></div>
+                <div class="story__navset"><label class="story__arrow" for="wood-02" title="Предыдущее фото"><span aria-hidden="true">←</span><span class="sr-only">Предыдущее фото</span></label><span class="story__counter" aria-hidden="true">01 <span>/</span> 02</span><label class="story__arrow" for="wood-02" title="Следующее фото"><span aria-hidden="true">→</span><span class="sr-only">Следующее фото</span></label></div>
+                <div class="story__navset"><label class="story__arrow" for="wood-01" title="Предыдущее фото"><span aria-hidden="true">←</span><span class="sr-only">Предыдущее фото</span></label><span class="story__counter" aria-hidden="true">02 <span>/</span> 02</span><label class="story__arrow" for="wood-01" title="Следующее фото"><span aria-hidden="true">→</span><span class="sr-only">Следующее фото</span></label></div>
               </div>
             </div>
             <div class="story__info">
               <h3 class="story__title" id="story-wood-title">Тёплое дерево и графит</h3>
-              <p class="story__desc">Древесные панели в глубокой синей раме и строгий серый металл среди зелени — три кадра разных фактур.</p>
+              <p class="story__desc">Древесные панели в глубокой синей раме — два близких ракурса одного тёплого характера.</p>
               <div class="story__thumbs" role="group" aria-label="Все фотографии истории «Тёплое дерево и графит»">
-                <label class="story__thumb" for="wood-01" title="01 · Основной вид"><img src="assets/photo-07.png" alt=""><span class="sr-only">Фото 1: Основной вид</span></label>
-                <label class="story__thumb" for="wood-02" title="02 · Тёплое дерево"><img src="assets/photo-08.png" alt=""><span class="sr-only">Фото 2: Тёплое дерево</span></label>
-                <label class="story__thumb" for="wood-03" title="03 · Другой ракурс"><img src="assets/photo-09.png" alt=""><span class="sr-only">Фото 3: Другой ракурс</span></label>
+                <label class="story__thumb" for="wood-01" title="01 · Основной вид"><img src="assets/photo-08.png" alt=""><span class="sr-only">Фото 1: Основной вид</span></label>
+                <label class="story__thumb" for="wood-02" title="02 · Другой ракурс"><img src="assets/photo-09.png" alt=""><span class="sr-only">Фото 2: Другой ракурс</span></label>
               </div>
             </div>
           </article>
