@@ -547,6 +547,30 @@ ol { list-style: none; margin: 0; padding: 0; }
   .masthead__contact .masthead__phone { font-size: 1rem; }
   .masthead__contact .masthead__place { font-size: 0.625rem; letter-spacing: 0.03em; }
 }
+
+
+/* Vibe Redesign v4 — final small corrections: cleaner gallery intro, visible second photo, symmetrical legal footer. */
+
+/* 1. The explanatory note is removed from the DOM. The whole intro block is slightly narrower. */
+.gallery__head { max-width: 64rem; }
+.gallery__note { display: none; }
+
+/* 2. Inactive thumbnails stay clearly visible; every thumbnail is eager-loaded, including the second frame of «Тёплое дерево и графит». */
+.story__thumb { opacity: 0.86; }
+
+/* 3. Black footer: equal left and right columns. Company on the left, director and INN on the right. */
+.colophon__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(var(--space-7), 7vw, var(--space-11)); padding-bottom: var(--space-7); }
+.colophon__legal { max-width: none; }
+.colophon__entity { max-width: 24em; margin-bottom: 0; line-height: 1.55; }
+.colophon__facts { gap: var(--space-5) var(--space-7); }
+
+@media (max-width: 860px) {
+  .gallery__head { max-width: none; }
+  .colophon__top { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
+}
+@media (max-width: 720px) {
+  .colophon__facts { gap: var(--space-4); }
+}
 </style>
 </head>
 <body>
@@ -596,7 +620,6 @@ ol { list-style: none; margin: 0; padding: 0; }
           <h2 class="gallery__title" id="gallery-title">У каждого — свой характер.</h2>
           <div class="gallery__intro">
             <p class="gallery__lead">Три истории о фактуре и форме: светлая горизонталь, тёплое дерево с графитом и шоколадный металл. В каждой — основное фото и дополнительные кадры: листайте стрелками или выбирайте миниатюру.</p>
-            <p class="gallery__note">Все 21 уникальный кадр — оригинальные фотографии фабрики, оставленные без изменений. Одинаковые файлы, которые исходный сайт повторял в соседних блоках, показаны один раз.</p>
           </div>
         </header>
 
@@ -642,16 +665,16 @@ ol { list-style: none; margin: 0; padding: 0; }
               <h3 class="story__title" id="story-light-title">Светлая горизонталь</h3>
               <p class="story__desc">Десять кадров светлого хозблока: открытый фасад, закрытый проём, четыре стороны и вид изнутри.</p>
               <div class="story__thumbs" role="group" aria-label="Все фотографии истории «Светлая горизонталь»">
-                <label class="story__thumb" for="light-01" title="01 · Основной вид"><img src="assets/photo-19.png" alt="" loading="lazy"><span class="sr-only">Фото 1: Основной вид</span></label>
-                <label class="story__thumb" for="light-02" title="02 · Слева"><img src="assets/photo-17.png" alt="" loading="lazy"><span class="sr-only">Фото 2: Слева</span></label>
-                <label class="story__thumb" for="light-03" title="03 · Справа"><img src="assets/photo-14.png" alt="" loading="lazy"><span class="sr-only">Фото 3: Справа</span></label>
-                <label class="story__thumb" for="light-04" title="04 · Спереди"><img src="assets/photo-16.png" alt="" loading="lazy"><span class="sr-only">Фото 4: Спереди</span></label>
-                <label class="story__thumb" for="light-05" title="05 · Сзади"><img src="assets/photo-15.png" alt="" loading="lazy"><span class="sr-only">Фото 5: Сзади</span></label>
-                <label class="story__thumb" for="light-06" title="06 · Закрытый фасад"><img src="assets/photo-20.png" alt="" loading="lazy"><span class="sr-only">Фото 6: Закрытый фасад</span></label>
-                <label class="story__thumb" for="light-07" title="07 · Фасад крупным планом"><img src="assets/photo-21.png" alt="" loading="lazy"><span class="sr-only">Фото 7: Фасад крупным планом</span></label>
-                <label class="story__thumb" for="light-08" title="08 · Боковой ракурс"><img src="assets/photo-22.png" alt="" loading="lazy"><span class="sr-only">Фото 8: Боковой ракурс</span></label>
-                <label class="story__thumb" for="light-09" title="09 · Ракурс с входом"><img src="assets/photo-23.png" alt="" loading="lazy"><span class="sr-only">Фото 9: Ракурс с входом</span></label>
-                <label class="story__thumb" for="light-10" title="10 · Внутри"><img src="assets/photo-18.png" alt="" loading="lazy"><span class="sr-only">Фото 10: Внутри</span></label>
+                <label class="story__thumb" for="light-01" title="01 · Основной вид"><img src="assets/photo-19.png" alt=""><span class="sr-only">Фото 1: Основной вид</span></label>
+                <label class="story__thumb" for="light-02" title="02 · Слева"><img src="assets/photo-17.png" alt=""><span class="sr-only">Фото 2: Слева</span></label>
+                <label class="story__thumb" for="light-03" title="03 · Справа"><img src="assets/photo-14.png" alt=""><span class="sr-only">Фото 3: Справа</span></label>
+                <label class="story__thumb" for="light-04" title="04 · Спереди"><img src="assets/photo-16.png" alt=""><span class="sr-only">Фото 4: Спереди</span></label>
+                <label class="story__thumb" for="light-05" title="05 · Сзади"><img src="assets/photo-15.png" alt=""><span class="sr-only">Фото 5: Сзади</span></label>
+                <label class="story__thumb" for="light-06" title="06 · Закрытый фасад"><img src="assets/photo-20.png" alt=""><span class="sr-only">Фото 6: Закрытый фасад</span></label>
+                <label class="story__thumb" for="light-07" title="07 · Фасад крупным планом"><img src="assets/photo-21.png" alt=""><span class="sr-only">Фото 7: Фасад крупным планом</span></label>
+                <label class="story__thumb" for="light-08" title="08 · Боковой ракурс"><img src="assets/photo-22.png" alt=""><span class="sr-only">Фото 8: Боковой ракурс</span></label>
+                <label class="story__thumb" for="light-09" title="09 · Ракурс с входом"><img src="assets/photo-23.png" alt=""><span class="sr-only">Фото 9: Ракурс с входом</span></label>
+                <label class="story__thumb" for="light-10" title="10 · Внутри"><img src="assets/photo-18.png" alt=""><span class="sr-only">Фото 10: Внутри</span></label>
               </div>
             </div>
           </article>
@@ -675,9 +698,9 @@ ol { list-style: none; margin: 0; padding: 0; }
               <h3 class="story__title" id="story-wood-title">Тёплое дерево и графит</h3>
               <p class="story__desc">Древесные панели в глубокой синей раме и строгий серый металл среди зелени — три кадра разных фактур.</p>
               <div class="story__thumbs" role="group" aria-label="Все фотографии истории «Тёплое дерево и графит»">
-                <label class="story__thumb" for="wood-01" title="01 · Основной вид"><img src="assets/photo-08.png" alt="" loading="lazy"><span class="sr-only">Фото 1: Основной вид</span></label>
-                <label class="story__thumb" for="wood-02" title="02 · Другой ракурс"><img src="assets/photo-09.png" alt="" loading="lazy"><span class="sr-only">Фото 2: Другой ракурс</span></label>
-                <label class="story__thumb" for="wood-03" title="03 · Графит среди зелени"><img src="assets/photo-07.png" alt="" loading="lazy"><span class="sr-only">Фото 3: Графит среди зелени</span></label>
+                <label class="story__thumb" for="wood-01" title="01 · Основной вид"><img src="assets/photo-08.png" alt=""><span class="sr-only">Фото 1: Основной вид</span></label>
+                <label class="story__thumb" for="wood-02" title="02 · Другой ракурс"><img src="assets/photo-09.png" alt=""><span class="sr-only">Фото 2: Другой ракурс</span></label>
+                <label class="story__thumb" for="wood-03" title="03 · Графит среди зелени"><img src="assets/photo-07.png" alt=""><span class="sr-only">Фото 3: Графит среди зелени</span></label>
               </div>
             </div>
           </article>
@@ -716,14 +739,14 @@ ol { list-style: none; margin: 0; padding: 0; }
               <h3 class="story__title" id="story-metal-title">Шоколад и металл</h3>
               <p class="story__desc">Восемь кадров о тёмных фасадах, открытом каркасе, интерьере, погрузке краном и перевозке.</p>
               <div class="story__thumbs" role="group" aria-label="Все фотографии истории «Шоколад и металл»">
-                <label class="story__thumb" for="metal-01" title="01 · Основной вид"><img src="assets/photo-02.png" alt="" loading="lazy"><span class="sr-only">Фото 1: Основной вид</span></label>
-                <label class="story__thumb" for="metal-02" title="02 · Красно-коричневый ракурс"><img src="assets/photo-03.png" alt="" loading="lazy"><span class="sr-only">Фото 2: Красно-коричневый ракурс</span></label>
-                <label class="story__thumb" for="metal-03" title="03 · Открытый каркас"><img src="assets/photo-04.png" alt="" loading="lazy"><span class="sr-only">Фото 3: Открытый каркас</span></label>
-                <label class="story__thumb" for="metal-04" title="04 · Погрузка"><img src="assets/photo-05.png" alt="" loading="lazy"><span class="sr-only">Фото 4: Погрузка</span></label>
-                <label class="story__thumb" for="metal-05" title="05 · Перевозка"><img src="assets/photo-06.png" alt="" loading="lazy"><span class="sr-only">Фото 5: Перевозка</span></label>
-                <label class="story__thumb" for="metal-06" title="06 · Внутри"><img src="assets/photo-01.png" alt="" loading="lazy"><span class="sr-only">Фото 6: Внутри</span></label>
-                <label class="story__thumb" for="metal-07" title="07 · Красно-коричневый фасад"><img src="assets/photo-24.png" alt="" loading="lazy"><span class="sr-only">Фото 7: Красно-коричневый фасад</span></label>
-                <label class="story__thumb" for="metal-08" title="08 · Каркас крупным планом"><img src="assets/photo-25.png" alt="" loading="lazy"><span class="sr-only">Фото 8: Каркас крупным планом</span></label>
+                <label class="story__thumb" for="metal-01" title="01 · Основной вид"><img src="assets/photo-02.png" alt=""><span class="sr-only">Фото 1: Основной вид</span></label>
+                <label class="story__thumb" for="metal-02" title="02 · Красно-коричневый ракурс"><img src="assets/photo-03.png" alt=""><span class="sr-only">Фото 2: Красно-коричневый ракурс</span></label>
+                <label class="story__thumb" for="metal-03" title="03 · Открытый каркас"><img src="assets/photo-04.png" alt=""><span class="sr-only">Фото 3: Открытый каркас</span></label>
+                <label class="story__thumb" for="metal-04" title="04 · Погрузка"><img src="assets/photo-05.png" alt=""><span class="sr-only">Фото 4: Погрузка</span></label>
+                <label class="story__thumb" for="metal-05" title="05 · Перевозка"><img src="assets/photo-06.png" alt=""><span class="sr-only">Фото 5: Перевозка</span></label>
+                <label class="story__thumb" for="metal-06" title="06 · Внутри"><img src="assets/photo-01.png" alt=""><span class="sr-only">Фото 6: Внутри</span></label>
+                <label class="story__thumb" for="metal-07" title="07 · Красно-коричневый фасад"><img src="assets/photo-24.png" alt=""><span class="sr-only">Фото 7: Красно-коричневый фасад</span></label>
+                <label class="story__thumb" for="metal-08" title="08 · Каркас крупным планом"><img src="assets/photo-25.png" alt=""><span class="sr-only">Фото 8: Каркас крупным планом</span></label>
               </div>
             </div>
           </article>
@@ -734,7 +757,7 @@ ol { list-style: none; margin: 0; padding: 0; }
               <p class="gallery__invite-text">Позвоните на фабрику и расскажите, каким вы видите свой хозблок.</p>
               <a class="arrow-link" href="tel:+79124549891">Перезвонить нам <span aria-hidden="true">↗</span></a>
             </div>
-            <figure class="gallery__sketch"><img src="assets/sketch-shed.png" width="1200" height="840" alt="Карандашный эскиз хозблока на листе бумаги: рядом лежат карандаш и ластик" loading="lazy" decoding="async"></figure>
+            <figure class="gallery__sketch"><img src="assets/sketch-shed.png" width="1200" height="840" alt="Карандашный эскиз хозблока на листе бумаги: рядом лежат карандаш и ластик" decoding="async"></figure>
           </aside>
         </div>
       </div>
@@ -748,11 +771,11 @@ ol { list-style: none; margin: 0; padding: 0; }
       <div class="colophon__top">
         <div class="colophon__legal">
           <p class="colophon__entity">ООО «ФУНКЦИОНАЛЬНАЯ ЛИДИРУЮЩАЯ ИНЖЕНЕРНАЯ КОМПАНИЯ»</p>
-          <dl class="colophon__facts">
-            <div><dt>Руководитель</dt><dd>Дерюшев Александр Сергеевич</dd></div>
-            <div><dt>ИНН</dt><dd>1840076462</dd></div>
-          </dl>
         </div>
+        <dl class="colophon__facts">
+          <div><dt>Руководитель</dt><dd>Дерюшев Александр Сергеевич</dd></div>
+          <div><dt>ИНН</dt><dd>1840076462</dd></div>
+        </dl>
       </div>
       <div class="colophon__map" id="map">
         <div class="colophon__map-head">
