@@ -1,0 +1,102 @@
+/*
+ * Временный новогодний снег для первого экрана.
+ * Подключается только к .hero__copy[data-holiday-snow].
+ * Чтобы вернуть исходный вид, достаточно убрать link/script и data-holiday-snow.
+ */
+
+.hero__copy {
+  position: relative;
+}
+
+.snowfall-ready {
+  padding-bottom: var(--snow-floor, 48px);
+}
+
+.snowfall__canvas {
+  position: absolute;
+  top: calc(-1 * var(--snow-overhang, 26px));
+  right: 0;
+  left: 0;
+  z-index: 4;
+  display: block;
+  width: 100%;
+  height: calc(100% + var(--snow-overhang, 26px));
+  pointer-events: none;
+}
+
+/* Заголовок остаётся в разметке и доступном дереве; его видимую копию рисует canvas. */
+.snowfall-ready .hero__title {
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.snow-shake {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.125rem;
+  padding: 0.28rem 0.68rem;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  background-color: var(--color-paper);
+  color: var(--color-rust);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.snow-shake[hidden] {
+  display: none;
+}
+
+.snow-shake svg {
+  flex: 0 0 auto;
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.snow-shake:hover:not(:disabled) {
+  border-color: var(--color-ember);
+  background-color: var(--color-paper-deep);
+  color: var(--color-rust-hover);
+}
+
+.snow-shake:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.snow-shake:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.snow-shake[hidden] {
+  display: none;
+}
+
+/* Мягкий откат: если WebGL2 пропал, показываем обычный текстовый блок. */
+.snowfall-failed > .snowfall__canvas {
+  display: none;
+}
+
+.snowfall-failed .hero__title {
+  opacity: 1;
+  pointer-events: auto;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+
+.snowfall-failed .snow-shake {
+  display: none;
+}

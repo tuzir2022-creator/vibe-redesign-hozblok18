@@ -573,6 +573,8 @@ ol { list-style: none; margin: 0; padding: 0; }
 /* Vibe Redesign v6 — «Тёплое дерево и графит» contains only the two matching warm wood frames. */
 .story--wood { --thumb-cols: 2; }
 </style>
+<!-- TEMP NEW YEAR SNOW: styles for assets/holiday-snow.js -->
+<link rel="stylesheet" href="assets/holiday-snow.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -590,7 +592,7 @@ ol { list-style: none; margin: 0; padding: 0; }
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero__grid">
-        <div class="hero__copy">
+        <div class="hero__copy" data-holiday-snow>
           <h1 class="hero__title" id="hero-title">Надёжность,<br>в которой есть <span class="hero__warm">тепло.</span></h1>
           <p class="hero__lede">Наша компания специализируется на изготовлении качественных и функциональных хозяйственных блоков, которые обеспечивают <em>удобство в любых условиях</em>.</p>
           <div class="hero__actions">
@@ -788,5 +790,7 @@ ol { list-style: none; margin: 0; padding: 0; }
     </div>
   </footer>
 </div>
+<!-- TEMP NEW YEAR SNOW: remove this script (and the stylesheet + data-holiday-snow) after the holidays -->
+<script src="assets/holiday-snow.js" defer></script>
 </body>
 </html>
