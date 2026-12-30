@@ -19,17 +19,18 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, windows]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Prepare static site
+        shell: powershell
         run: |
-          mkdir -p _site
-          cp index.html _site/
-          cp -R assets _site/assets
-          cp .nojekyll _site/.nojekyll
-          touch _site/.nojekyll
+          New-Item -ItemType Directory -Force -Path _site | Out-Null
+          Copy-Item -LiteralPath index.html -Destination _site/index.html -Force
+          Copy-Item -LiteralPath assets -Destination _site/assets -Recurse -Force
+          Copy-Item -LiteralPath .nojekyll -Destination _site/.nojekyll -Force
+          New-Item -ItemType File -Force -Path _site/.nojekyll | Out-Null
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
