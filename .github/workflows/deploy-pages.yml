@@ -1,4 +1,4 @@
-name: TEMP deploy static site to Pages
+name: Deploy static site to Pages
 
 on:
   workflow_dispatch:
@@ -15,18 +15,17 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Prepare static site
-        shell: powershell
         run: |
-          New-Item -ItemType Directory -Force -Path _site | Out-Null
-          Copy-Item -LiteralPath index.html -Destination _site/index.html -Force
-          Copy-Item -LiteralPath assets -Destination _site/assets -Recurse -Force
-          Copy-Item -LiteralPath .nojekyll -Destination _site/.nojekyll -Force
-          New-Item -ItemType File -Force -Path _site/.nojekyll | Out-Null
+          mkdir -p _site
+          cp index.html _site/
+          cp -R assets _site/assets
+          cp .nojekyll _site/.nojekyll
+          touch _site/.nojekyll
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
