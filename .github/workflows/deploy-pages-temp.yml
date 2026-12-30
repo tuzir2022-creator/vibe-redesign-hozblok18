@@ -11,7 +11,13 @@ permissions:
   id-token: write
 
 jobs:
+  probe:
+    runs-on: self-hosted
+    steps:
+      - name: Check temporary runner
+        run: Write-Output 'temporary runner is alive'
   deploy:
+    needs: probe
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
