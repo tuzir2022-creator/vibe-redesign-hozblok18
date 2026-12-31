@@ -10,6 +10,7 @@
 
 - Компонент лежит в `assets/holiday-snow.js` и `assets/holiday-snow.css`; в `index.html` он включается атрибутом `data-holiday-snow` у `.hero__copy` и двумя строками с пометкой `TEMP NEW YEAR SNOW`.
 - Настройки — в объекте `DEFAULTS` в начале `assets/holiday-snow.js`: толщина снега, гравитация, ветер, плотность снежинок, лимит частиц. Порог размытия — константы `LOW` и `HIGH` в шейдере `SNOW_FRAGMENT` (0.36–0.49).
+- Праздничный тёмный фон первого экрана (чуть светлее следующего блока) и цвета текста и кнопок на нём — в конце `assets/holiday-snow.css`, в правилах `.hero:has(.snowfall-ready)`. Без работающего снежного canvas фон остаётся прежним.
 - **Полностью вернуть исходный сайт:** удалить `assets/holiday-snow.js` и `assets/holiday-snow.css`, вернуть `index.html` и этот раздел README из коммита `ccfb8e5`. Сам эффект добавлен коммитом `ede8bfb`; служебный workflow `.github/workflows/deploy-pages.yml` можно оставить — он просто публикует статический сайт.
 - **Быстро выключить, не удаляя файлы:** заменить `data-holiday-snow` на `data-holiday-snow="off"` — тогда первый экран выглядит как раньше, без снега и кнопки.
 

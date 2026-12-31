@@ -81,10 +81,6 @@
   opacity: 0.55;
 }
 
-.snow-shake[hidden] {
-  display: none;
-}
-
 /* Мягкий откат: если WebGL2 пропал, показываем обычный текстовый блок. */
 .snowfall-failed > .snowfall__canvas {
   display: none;
@@ -99,4 +95,68 @@
 
 .snowfall-failed .snow-shake {
   display: none;
+}
+
+/*
+ * Праздничная тёмная сцена первого экрана: близко к тёмному блоку «Мы предлагаем…»,
+ * но чуть светлее, чтобы были хорошо видны белые снежинки.
+ * Включается только вместе с работающим снежным canvas и исчезает при его отключении.
+ */
+.hero:has(.snowfall-ready) {
+  background-color: oklch(27% 0.034 48);
+}
+
+.hero:has(.snowfall-ready) .hero__title {
+  color: var(--color-cream);
+}
+
+.hero:has(.snowfall-ready) .hero__warm {
+  color: var(--color-sun);
+}
+
+.hero:has(.snowfall-ready) .hero__lede {
+  color: var(--color-on-dark-soft);
+}
+
+.hero:has(.snowfall-ready) .hero__lede em {
+  color: var(--color-cream);
+}
+
+.hero:has(.snowfall-ready) .hero__actions > .button {
+  border-color: var(--color-sun);
+  background-color: var(--color-sun);
+  color: var(--color-ink);
+}
+
+.hero:has(.snowfall-ready) .hero__actions > .button:hover {
+  border-color: var(--color-sun-hover);
+  background-color: var(--color-sun-hover);
+}
+
+.hero:has(.snowfall-ready) .arrow-link {
+  color: var(--color-cream);
+  text-decoration-color: var(--color-sun);
+}
+
+.hero:has(.snowfall-ready) .arrow-link:hover {
+  color: var(--color-sun);
+  text-decoration-color: var(--color-sun);
+}
+
+.hero:has(.snowfall-ready) .snow-shake {
+  border-color: var(--color-rule-dark);
+  background-color: transparent;
+  color: var(--color-cream);
+}
+
+.hero:has(.snowfall-ready) .snow-shake:hover:not(:disabled) {
+  border-color: var(--color-sun);
+  background-color: var(--color-walnut);
+  color: var(--color-sun);
+}
+
+.hero:has(.snowfall-ready) .arrow-link:focus-visible,
+.hero:has(.snowfall-ready) .hero__actions > .button:focus-visible,
+.hero:has(.snowfall-ready) .snow-shake:focus-visible {
+  outline-color: var(--color-cream);
 }
